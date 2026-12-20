@@ -1,0 +1,13 @@
+enum Side { BUY, SELL;
+    long sign() { return this == BUY ? 1 : -1; }
+}
+
+record Transaction(String instrumentId, Side side, long quantity, long pricePaise, LocalDate tradeDate) {
+    Transaction {
+        Objects.requireNonNull(instrumentId, "instrumentId");
+        Objects.requireNonNull(side, "side");
+        if (quantity <= 0) throw new IllegalArgumentException("quantity must be positive: " + quantity);
+        if (pricePaise <= 0) throw new IllegalArgumentException("price must be positive: " + pricePaise);
+    }
+    long signedQuantity() { return side.sign() * quantity; }
+}
